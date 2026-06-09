@@ -1,0 +1,11 @@
+{
+  "users": [
+    { "id": "1", "username": "admin", "password": "123", "role": "admin" },
+    { "id": "2", "username": "user1", "password": "123", "role": "user" },
+    { "id": "3", "username": "user2", "password": "123", "role": "user" }
+  ],
+  "funciones": [
+    { "id": "1", "pelicula": "Batman", "sala": "Sala 1 IMAX", "fecha": "2026-06-15", "hora": "19:00", "capacidadTotal": 50, "cuposDisponibles": 50, "estado": "Activa" }
+  ],
+  "reservas": []
+}
