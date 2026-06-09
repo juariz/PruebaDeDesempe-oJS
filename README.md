@@ -1,85 +1,59 @@
-# Guía para el README del Proyecto
 
-> **Importante:** Este documento está escrito en español como guía para los coders. El archivo `README.md` que entreguen en su proyecto debe estar redactado completamente en inglés.
+# Workspace Reservation System SPA
 
----
+A Single Page Application (SPA) designed to simulate a workplace reservation platform. This system manages workspace bookings with user authentication, protected routes, session persistence, and role-based access control.
 
-# Project Canvas
+The main goal of this project is to implement and evaluate core frontend architecture concepts.
 
-## Nombre sugerido del proyecto
-
-**Workspace Reservation System SPA**
-
-## Descripción general
-
-Este proyecto consiste en desarrollar una Single Page Application (SPA) utilizando JavaScript, Vite, TailwindCSS y JSON Server.
-
-La aplicación simula un sistema de reservas de espacios de trabajo donde los usuarios pueden autenticarse, navegar por rutas protegidas y gestionar información consumida desde una API simulada.
-
-El objetivo principal es evaluar conocimientos relacionados con:
-
-- Arquitectura SPA
-- Autenticación
-- Manejo de roles
-- Protección de rutas
-- Persistencia de sesión
-- Consumo de APIs
-- Manipulación del DOM
-- Modularización del código
-- Buenas prácticas de desarrollo
+## 🚀 Key Evaluation Goals
+* SPA Architecture
+* Authentication & Session Persistence
+* Role Management (Admin vs. User)
+* Route Protection & Guards
+* API Consumption (REST)
+* DOM Manipulation
+* Code Modularization
+* Clean Code Practices
 
 ---
 
-## Contexto del problema
+## 📋 Context & Problem Statement
 
-Una empresa dispone de diferentes espacios de trabajo compartidos:
+Companies often share various common working areas. To prevent scheduling conflicts and improve internal organization, a platform is required to manage reservations for:
+* Meeting rooms
+* Private offices
+* Coworking areas
+* Auditoriums
 
-- Salas de reuniones
-- Oficinas privadas
-- Espacios de coworking
-- Auditorios
+### User Roles & Permissions
 
-Para evitar conflictos de horarios y mejorar la organización interna, se requiere una plataforma que permita administrar reservas de dichos espacios.
+#### 👑 Administrator (admin)
+* View all system reservations.
+* Create, edit, and delete reservations.
+* Approve or reject reservation requests.
+* Manage available workspaces.
+* Access administrative modules.
 
-La aplicación debe contemplar dos roles:
-
-### Administrador (admin)
-
-Puede:
-
-- Ver todas las reservas
-- Crear reservas
-- Editar reservas
-- Eliminar reservas
-- Aprobar o rechazar reservas
-- Gestionar espacios de trabajo
-- Acceder a módulos administrativos
-
-### Usuario (user)
-
-Puede:
-
-- Consultar espacios disponibles
-- Crear reservas
-- Ver únicamente sus reservas
-- Modificar reservas pendientes
-- Cancelar sus propias reservas
+#### 👥 Regular User (user)
+* Browse available workspaces.
+* Create new reservations.
+* View only their own reservations.
+* Modify their own pending reservations.
+* Cancel their own reservations.
 
 ---
 
-## Tecnologías utilizadas
-
-- JavaScript ES6+
-- Vite
-- TailwindCSS
-- JSON Server
-- Concurrently
-- HTML5
-- CSS3
+## 🛠️ Tech Stack
+* **Language:** JavaScript ES6+
+* **Build Tool:** Vite
+* **Styling Framework:** TailwindCSS
+* **Backend Simulation:** JSON Server
+* **Process Manager:** Concurrently
+* **Structure:** HTML5 & CSS3
 
 ---
 
-## Estructura base entregada
+## 📁 Project Structure
 
 ```txt
 src
@@ -99,132 +73,30 @@ src
 └── style.css
 ```
 
----
+### Architecture Breakdown
 
-## Explicación de la arquitectura
-
-### Components
-
-Contiene componentes reutilizables de interfaz.
-
-Ejemplo:
-
-```txt
-components/
-└── Sidebar.js
-```
-
-El Sidebar puede reutilizarse en distintas vistas y centraliza la navegación principal del sistema.
-
-### Controllers
-
-Contienen la lógica de negocio y los eventos de la aplicación.
-
-Ejemplo:
-
-```txt
-controllers/
-└── login.controller.js
-```
-
-Responsabilidades:
-
-- Capturar eventos del formulario
-- Validar credenciales
-- Consumir la API
-- Gestionar el inicio de sesión
-- Redireccionar usuarios
-
-### Views
-
-Representan las pantallas de la aplicación.
-
-Actualmente:
-
-- Login
-- Home
-- Not Found (404)
-
-Cada vista retorna una plantilla HTML que es renderizada dinámicamente dentro del contenedor principal.
-
-### Router
-
-Administra la navegación interna de la SPA.
-
-Responsabilidades:
-
-- Renderizar vistas
-- Gestionar rutas
-- Proteger vistas privadas
-- Redireccionar usuarios
-- Mostrar páginas 404
-
-### Utils
-
-Contiene funciones auxiliares reutilizables.
-
-Actualmente:
-
-- Guardar sesión
-- Obtener sesión
-- Eliminar sesión
-- Validar autenticación
+* **Components:** Contains reusable UI components. For instance, the `Sidebar.js` centralizes the primary application navigation.
+* **Controllers:** Holds the business logic and event handlers. The `login.controller.js` captures form data, validates credentials, interacts with the API, and handles redirection.
+* **Views:** Represents the application screens (Login, Home, 404 Not Found). Each view dynamically renders HTML inside the main wrapper.
+* **Router:** Manages inner navigation. It handles view rendering, route definitions, private route shielding, and 404 fallbacks.
+* **Utils:** Auxiliary helper functions used across the project to save, retrieve, or clear session tokens and validate authentication status.
 
 ---
 
-## API simulada
+## ⚙️ Environment Setup & Scripts
 
-La aplicación utiliza JSON Server para simular una API REST.
-
-Ejemplo de usuario administrador:
-
-```json
-{
-  "id": 1,
-  "email": "admin@test.com",
-  "password": "123456",
-  "role": "admin"
-}
-```
-
-Ejemplo de usuario estándar:
-
-```json
-{
-  "id": 2,
-  "email": "user@test.com",
-  "password": "123456",
-  "role": "user"
-}
-```
-
----
-
-## Configuración del entorno
-
-Instalar dependencias:
-
+### 1. Install Dependencies
 ```bash
 npm install
 ```
 
-Ejecutar proyecto:
-
+### 2. Run the Project
 ```bash
 npm run dev
 ```
+*Note: This command runs both Vite and JSON Server concurrently.*
 
-Este comando levanta simultáneamente:
-
-- Vite
-- JSON Server
-
-gracias al uso de Concurrently.
-
----
-
-## Scripts sugeridos
-
+### Package Scripts
 ```json
 {
   "scripts": {
@@ -237,56 +109,39 @@ gracias al uso de Concurrently.
 
 ---
 
-## Credenciales de prueba
+## 🔐 Test Credentials
 
-Administrador:
+### Administrator Account
+* **Email:** `admin@test.com`
+* **Password:** `123456`
 
-```txt
-admin@test.com
-123456
-```
-
-Usuario:
-
-```txt
-user@test.com
-123456
-```
+### Regular User Account
+* **Email:** `user@test.com`
+* **Password:** `123456`
 
 ---
 
-## Funcionalidades base incluidas
-
-- Login funcional
-- Consumo de API mediante JSON Server
-- Persistencia de sesión con LocalStorage
-- Logout
-- Router SPA
-- Protección básica de rutas
-- Sidebar reutilizable
-- Página 404 personalizada
-- Configuración de TailwindCSS
-- Configuración de Vite
+## 📦 Base Features Included
+* Functional login form.
+* API simulation with JSON Server.
+* LocalStorage session persistence.
+* Logout capability.
+* Functional SPA Router with basic route guarding.
+* Reusable sidebar navigation.
+* Custom 404 error view.
+* Pre-configured Vite and TailwindCSS setups.
 
 ---
 
-## Módulos pendientes para desarrollar
+## 📝 Roadmap (Pending Implementation)
 
-Los coders deberán implementar:
+Developers must implement the following missing modules:
+* Full CRUD for Reservations.
+* Full CRUD for Workspaces.
+* Granular Role Management.
+* Advanced Route Guards and Permission Checks.
+* Administrative Dashboard with data statistics.
+* Search functionality and data filtering.
+* UI Notification systems.
+* Specific business rules and constraints.
 
-- CRUD de reservas
-- CRUD de espacios
-- Gestión de roles
-- Guards avanzados
-- Validaciones de permisos
-- Dashboard administrativo
-- Estadísticas
-- Filtros y búsquedas
-- Notificaciones
-- Reglas de negocio
-
----
-
-## Nota para los coders
-
-Aunque esta guía está escrita en español para facilitar la comprensión del proyecto, el archivo README.md entregado como evidencia debe estar redactado completamente en inglés.
